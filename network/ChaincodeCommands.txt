@@ -1,0 +1,7 @@
+# Lifecycle commands
+peer lifecycle chaincode package asset.tar.gz --path ./chaincode --lang golang --label asset_1
+peer lifecycle chaincode install asset.tar.gz
+peer lifecycle chaincode approveformyorg --channelID mychannel --name asset --version 1.0 --sequence 1 --init-required
+peer lifecycle chaincode commit -o localhost:7050 --channelID mychannel --name asset --version 1.0 --sequence 1
+peer chaincode invoke -o localhost:7050 --channelID mychannel -n asset -c '{"Args":["CreateAsset","asset1","Alice","100"]}'
+peer chaincode query --channelID mychannel -n asset -c '{"Args":["QueryAsset","asset1"]}'
